@@ -38,9 +38,11 @@ if (isset($_POST['signup'])) {
       $hash_password = password_hash($password, PASSWORD_DEFAULT);
       #checking if username or email is taken
       $verify_query = " SELECT * FROM users WHERE username='$username' OR email='$email' OR contact='$contact'";
-      $verify_query_result = mysqli_query($connection, $verify_query);
+      $verify_query_result = db_query($connection, $verify_query);
       #verifying
-      if (mysqli_num_rows($verify_query_result) > 0) {
+      if ($verify_query_result === false) {
+        $_SESSION['signup'] = "Something went wrong. Please try again.";
+      } elseif (mysqli_num_rows($verify_query_result) > 0) {
         $_SESSION['signup'] = "Username, email or phone exist";
       } else {
         #working on image
@@ -56,7 +58,10 @@ if (isset($_POST['signup'])) {
         if (in_array($extension, $allowed_files)) {
           #checking file size
           if ($profile['size'] < 1000000) {
-            move_uploaded_file($profile_tmp_name, $profile_destination_path);
+            if (!move_uploaded_file($profile_tmp_name, $profile_destination_path)) {
+              error_log('Failed to move uploaded profile image to ' . $profile_destination_path);
+              $_SESSION['signup'] = "Failed to upload profile picture. Please try again.";
+            }
           } else {
             $_SESSION['signup'] = "File size is big. 4mb Max";
           }
@@ -76,12 +81,15 @@ if (isset($_POST['signup'])) {
     #saving user records
     $query = " INSERT INTO users(title, name, username, password, email, contact, profile) 
                 VALUES('$title', '$name', '$username', '$hash_password', '$email', '$contact', '$profile_name')";
-    $query_results = mysqli_query($connection, $query);
+    $query_results = db_query($connection, $query);
     #checking connection
     if (!mysqli_errno($connection)) {
       $_SESSION['signup-success'] = "New account created successfully";
       header('location: ' . ROOT_URL . 'auth/signin.php');
     } else {
+      $_SESSION['signup'] = "Failed to create account. Please try again.";
+      $_SESSION['signup-data'] = $_POST;
+      header('location:' . ROOT_URL . 'auth/signup.php');
       die();
     }
   }

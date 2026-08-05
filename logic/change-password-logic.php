@@ -10,7 +10,7 @@ if (isset($_POST['change-password'])) {
   } else {
     $hash_password = password_hash($password, PASSWORD_DEFAULT);
     $change_password_query = " UPDATE users SET password='$hash_password' WHERE id='$user_id' LIMIT 1";
-    $change_password_query_results = mysqli_query($connection, $change_password_query);
+    $change_password_query_results = db_query($connection, $change_password_query);
     if (mysqli_errno($connection)) {
       $_SESSION['change-pass'] = "Failed to change password";
       header('location:' . ROOT_URL . 'settings.php');

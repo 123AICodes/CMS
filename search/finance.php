@@ -14,7 +14,7 @@ if (isset($_GET['search-btn'])) {
     die();
   } else {
     $query = " SELECT * FROM finance WHERE CONCAT(type, period, amount, rec_from,rec_by,ministry) LIKE '%$search%' ORDER BY id DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'finance.php');

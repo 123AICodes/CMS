@@ -14,7 +14,7 @@ if (isset($_GET['search-btn'])) {
     die();
   } else {
     $query = " SELECT * FROM members WHERE CONCAT(title, name, group_name, residence,status,marital_status) LIKE '%$search%' ORDER BY id DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'index.php');

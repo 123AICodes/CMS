@@ -141,7 +141,7 @@ require_once "./partials/head.php";
           <?php
           $sno = 1;
           $query = " SELECT * FROM members WHERE title='Eno' OR title='Agya' ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

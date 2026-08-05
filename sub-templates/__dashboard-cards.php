@@ -3,7 +3,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Youth'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Youth'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -18,7 +18,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Women'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Women'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -33,7 +33,7 @@
     <article class="card">
       <?php
       $c_total_amt = 0;
-      $c_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Children'");
+      $c_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Children'");
       while ($y_result = mysqli_fetch_array($c_query)) {
         $c_total_amt += $y_result['amount'];
       }
@@ -48,7 +48,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Pemem'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Pemem'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -63,7 +63,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Evangelism'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Evangelism'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -78,7 +78,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Welfare'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Welfare'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -93,7 +93,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE type='Offering'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE type='Offering'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -108,7 +108,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE type='Tithes'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE type='Tithes'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -123,7 +123,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance");
+      $y_query = db_query($connection, " SELECT * FROM finance");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['free_will'];
       }
@@ -138,7 +138,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE type='Offering' OR type='Tithes' OR type='Missions'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE type='Offering' OR type='Tithes' OR type='Missions'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -153,7 +153,7 @@
     <article class="card">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Youth' OR ministry='Pemem' OR ministry='Women' OR ministry='Children' OR ministry='Evangelism' OR ministry='Welfare'");
+      $y_query = db_query($connection, " SELECT * FROM finance WHERE ministry='Youth' OR ministry='Pemem' OR ministry='Women' OR ministry='Children' OR ministry='Evangelism' OR ministry='Welfare'");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }
@@ -168,7 +168,7 @@
     <article class="card total">
       <?php
       $y_total_amt = 0;
-      $y_query = mysqli_query($connection, " SELECT * FROM finance");
+      $y_query = db_query($connection, " SELECT * FROM finance");
       while ($y_result = mysqli_fetch_array($y_query)) {
         $y_total_amt += $y_result['amount'];
       }

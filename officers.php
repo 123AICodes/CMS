@@ -147,7 +147,7 @@ unset($_SESSION['add-officer-data']);
           <?php
           $sno = 1;
           $query = " SELECT * FROM officers ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

@@ -9,7 +9,7 @@ require_once "../partials/profile-head.php";
 if (isset($_GET['officer_profile_id_numder'])) {
   $member_id = filter_var($_GET['officer_profile_id_numder'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM officers WHERE id='$member_id' ";
-  $results = mysqli_query($connection, $query);
+  $results = db_query($connection, $query);
   $member = mysqli_fetch_assoc($results);
 } else {
   header('location:' . ROOT_URL . 'officers.php');

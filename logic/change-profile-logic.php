@@ -25,10 +25,13 @@ if (isset($_POST['change-picture'])) {
         $_SESSION['change-picture'] = 'file extension is not supported. Supported Ext(eg. jpg, png, jpeg)';
       } else {
         $prev_profile_path = '../thumbnails/' . $prev_profile;
-        if ($prev_profile_path) {
-          unlink($prev_profile_path);
+        if (is_file($prev_profile_path) && !unlink($prev_profile_path)) {
+          error_log('Failed to remove previous profile image: ' . $prev_profile_path);
         }
-        move_uploaded_file($profile_tmp_name, $profile_destination_path);
+        if (!move_uploaded_file($profile_tmp_name, $profile_destination_path)) {
+          error_log('Failed to move uploaded profile image to ' . $profile_destination_path);
+          $_SESSION['change-picture'] = 'Failed to upload profile picture. Please try again.';
+        }
       }
     } else {
       $_SESSION['change-picture'] = 'file size is too big. Max 1mb';
@@ -40,13 +43,15 @@ if (isset($_POST['change-picture'])) {
   } else {
     $insert_profile = $profile_name ?? $prev_profile;
     $query = " UPDATE users SET profile='$insert_profile' WHERE id='$user_id' LIMIT 1";
-    $query_results = mysqli_query($connection, $query);
+    $query_results = db_query($connection, $query);
     #checking connection
     if (!mysqli_errno($connection)) {
       $_SESSION['change-picture-success'] = 'Profile updated successfully';
       header('location:' . ROOT_URL . 'profile.php');
       die();
     } else {
+      $_SESSION['change-picture'] = 'Failed to update profile picture. Please try again.';
+      header('location:' . ROOT_URL . 'profile.php');
       die();
     }
   }

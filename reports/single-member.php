@@ -5,37 +5,37 @@ if (isset($_POST['find'])) {
   $type = filter_var($_POST['type'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM members ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Aged') {
     $query = " SELECT * FROM members WHERE title='Eno' OR title='Agya' ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Sis') {
     $query = " SELECT * FROM members WHERE title='Eno' OR title='Sis' ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Bro') {
     $query = " SELECT * FROM members WHERE title='Bro' OR title='Agya' ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } elseif (isset($_POST['find-group'])) {
   $type = filter_var($_POST['group'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM members ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Luke') {
     $query = " SELECT * FROM members WHERE group_name='Luke'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'John') {
     $query = " SELECT * FROM members WHERE group_name='John'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Mark') {
     $query = " SELECT * FROM members WHERE group_name='Mark'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'James') {
     $query = " SELECT * FROM members WHERE group_name='James'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Matthew') {
     $query = " SELECT * FROM members WHERE group_name='Matthew'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'reports/members.php');
@@ -70,39 +70,39 @@ require_once "../sub-templates/__loader.php";
   <?php
   if ($type == 'All') {
     $type = "Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members");
+    $query1 = db_query($connection, " SELECT * FROM members");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Bro') {
     $type = "Men's";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE title='Bro' OR title='Agya'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE title='Bro' OR title='Agya'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Sis') {
     $type = "Women's";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE title='Sis' OR title='Eno'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE title='Sis' OR title='Eno'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Aged') {
     $type = "Aged";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE title='Agya' OR title='Eno'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE title='Agya' OR title='Eno'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Luke') {
     $type = "Luke's Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE group_name='Luke'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE group_name='Luke'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Mark') {
     $type = "Mark's Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE group_name='Mark'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE group_name='Mark'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'John') {
     $type = "John's Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE group_name='John'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE group_name='John'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'James') {
     $type = "James's Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE group_name='James'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE group_name='James'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Matthew') {
     $type = "Matthew's Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM members WHERE group_name='Matthew'");
+    $query1 = db_query($connection, " SELECT * FROM members WHERE group_name='Matthew'");
     $results1 = mysqli_num_rows($query1);
   }
   ?>

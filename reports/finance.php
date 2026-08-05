@@ -25,7 +25,7 @@ require_once "../sub-templates/__loader.php";
   $date = date('M d, y -  l');
   $sno = 1;
   $query = " SELECT * FROM finance ORDER BY type DESC";
-  $results = mysqli_query($connection, $query);
+  $results = db_query($connection, $query);
   ?>
   <div class="data__container">
     <?php if (mysqli_num_rows($results) > 0) : ?>

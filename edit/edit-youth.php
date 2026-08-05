@@ -10,7 +10,7 @@ require_once "../partials/head.php";
 if (isset($_GET['edit_youth_id_number'])) {
   $youth_id = filter_var($_GET['edit_youth_id_number'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM youth WHERE id='$youth_id' ";
-  $query_result = mysqli_query($connection, $query);
+  $query_result = db_query($connection, $query);
   $youth = mysqli_fetch_assoc($query_result);
 } else {
   header('location:' . ROOT_URL . 'youth.php');
@@ -141,7 +141,7 @@ if (isset($_GET['edit_youth_id_number'])) {
           <?php
           $sno = 1;
           $query = " SELECT * FROM youth ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

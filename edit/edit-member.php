@@ -10,7 +10,7 @@ require_once "../partials/head.php";
 if (isset($_GET['edit_member_id_number'])) {
   $member_id = filter_var($_GET['edit_member_id_number'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM members WHERE id='$member_id' ";
-  $query_result = mysqli_query($connection, $query);
+  $query_result = db_query($connection, $query);
   $member = mysqli_fetch_assoc($query_result);
 } else {
   header('location:' . ROOT_URL . 'members.php');
@@ -143,7 +143,7 @@ if (isset($_GET['edit_member_id_number'])) {
           <?php
           $sno = 1;
           $query = " SELECT * FROM members ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

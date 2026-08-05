@@ -148,7 +148,7 @@ unset($_SESSION['add-finance-data']);
           <?php
           $sno = 1;
           $query = " SELECT * FROM finance WHERE type='Tithes' OR type='Offering' OR type='Missions' ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

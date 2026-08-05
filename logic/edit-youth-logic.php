@@ -40,15 +40,16 @@ if (isset($_POST['edit-youth'])) {
 
       #removing previous image
       $prev_profile_path = '../thumbnails/' . $prev_profile;
-      if ($prev_profile_path) {
-        unlink($prev_profile_path);
+      if (is_file($prev_profile_path) && !unlink($prev_profile_path)) {
+        error_log('Failed to remove previous profile image: ' . $prev_profile_path);
       }
 
       #verifying file ext
       if (!in_array($extension, $allowed_files)) {
-        $_SESSION['change-picture'] = 'file extension is not supported. Supported Ext(eg. jpg, png, jpeg)';
-      } else {
-        move_uploaded_file($profile_tmp_name, $profile_destination_path);
+        $_SESSION['edit-youth'] = 'file extension is not supported. Supported Ext(eg. jpg, png, jpeg)';
+      } elseif (!move_uploaded_file($profile_tmp_name, $profile_destination_path)) {
+        error_log('Failed to move uploaded profile image to ' . $profile_destination_path);
+        $_SESSION['edit-youth'] = 'Failed to upload profile picture. Please try again.';
       }
     }
   }
@@ -61,7 +62,7 @@ if (isset($_POST['edit-youth'])) {
     #updating data
     $insert_profile = $profile_name ?? $prev_profile;
     $insert_query = " UPDATE youth SET title='$title', name='$name', marital_status='$marital_status', residence='$residence', group_name='$group_name', email='$email', contact='$contact', ministry='$ministry', current_status='$current_status', school='$school', status='$status', youth_type='$youth_type', profile='$insert_profile' WHERE id='$youth_id' LIMIT 1 ";
-    $insert_results = mysqli_query($connection, $insert_query);
+    $insert_results = db_query($connection, $insert_query);
     #checking connection
     if (mysqli_errno($connection)) {
       header('location:' . ROOT_URL . 'youth.php');
