@@ -24,7 +24,7 @@ require_once "../sub-templates/__loader.php";
   $date = date('M d, y -  l');
   $sno = 1;
   $query = " SELECT * FROM officers ORDER BY title DESC";
-  $results = mysqli_query($connection, $query);
+  $results = db_query($connection, $query);
   ?>
   <div class="data__container">
     <?php if (mysqli_num_rows($results) > 0) : ?>
@@ -102,10 +102,10 @@ require_once "../sub-templates/__loader.php";
         $query2 = " SELECT * FROM officers WHERE title='Eld'";
         $query3 = " SELECT * FROM officers WHERE title='Dcn'";
         $query4 = " SELECT * FROM officers WHERE title='Dcns'";
-        $query_results1 = mysqli_query($connection, $query1);
-        $query_results2 = mysqli_query($connection, $query2);
-        $query_results3 = mysqli_query($connection, $query3);
-        $query_results4 = mysqli_query($connection, $query4);
+        $query_results1 = db_query($connection, $query1);
+        $query_results2 = db_query($connection, $query2);
+        $query_results3 = db_query($connection, $query3);
+        $query_results4 = db_query($connection, $query4);
         $results1 = mysqli_num_rows($query_results1);
         $results2 = mysqli_num_rows($query_results2);
         $results3 = mysqli_num_rows($query_results3);

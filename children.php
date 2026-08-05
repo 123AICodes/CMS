@@ -146,7 +146,7 @@ unset($_SESSION['add-child-data']);
           <?php
           $sno = 1;
           $query = " SELECT * FROM children ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

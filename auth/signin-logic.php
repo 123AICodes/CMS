@@ -18,8 +18,10 @@ if (isset($_POST['signin'])) {
   } else {
     #checking if user exist
     $check_query = " SELECT * FROM users WHERE username='$username' OR email='$username'";
-    $check_query_results = mysqli_query($connection, $check_query);
-    if (mysqli_num_rows($check_query_results) == 1) {
+    $check_query_results = db_query($connection, $check_query);
+    if ($check_query_results === false) {
+      $_SESSION['signin'] = "Something went wrong. Please try again.";
+    } elseif (mysqli_num_rows($check_query_results) == 1) {
       #converting record into an assoc array if user is found
       $user_record = mysqli_fetch_assoc($check_query_results);
       $user_password = $user_record['password'];

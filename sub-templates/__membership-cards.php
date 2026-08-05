@@ -2,7 +2,7 @@
   <div class="card__container">
     <?php
     $query = " SELECT * FROM youth ";
-    $query_results = mysqli_query($connection, $query);
+    $query_results = db_query($connection, $query);
     $results = mysqli_num_rows($query_results);
     ?>
     <article class="card">
@@ -16,7 +16,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM members WHERE title='Sis' OR title='Eno' ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>Total Women</h5>
@@ -29,7 +29,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM children ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>Total Children</h5>
@@ -42,7 +42,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM members WHERE title='Bro' ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>Total Men</h5>
@@ -55,7 +55,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM officers ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>Total Officers</h5>
@@ -68,7 +68,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM youth WHERE youth_type='Teenager' ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>Total Teenagers</h5>
@@ -84,10 +84,10 @@
       $query2 = " SELECT * FROM members ";
       $query3 = " SELECT * FROM officers ";
       $query4 = " SELECT * FROM children ";
-      $query_results1 = mysqli_query($connection, $query1);
-      $query_results2 = mysqli_query($connection, $query2);
-      $query_results3 = mysqli_query($connection, $query3);
-      $query_results4 = mysqli_query($connection, $query4);
+      $query_results1 = db_query($connection, $query1);
+      $query_results2 = db_query($connection, $query2);
+      $query_results3 = db_query($connection, $query3);
+      $query_results4 = db_query($connection, $query4);
       $results1 = mysqli_num_rows($query_results1);
       $results2 = mysqli_num_rows($query_results2);
       $results3 = mysqli_num_rows($query_results3);
@@ -104,7 +104,7 @@
     <article class="card">
       <?php
       $query = " SELECT * FROM users ";
-      $query_results = mysqli_query($connection, $query);
+      $query_results = db_query($connection, $query);
       $results = mysqli_num_rows($query_results);
       ?>
       <h5>System Users</h5>

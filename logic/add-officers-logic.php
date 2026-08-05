@@ -32,8 +32,10 @@ if (isset($_POST['add-officer'])) {
   } else {
     #verifying if officer already exist
     $verify_query = " SELECT * FROM officers WHERE name='$name' OR email='$email' OR contact='$contact' ";
-    $verify_results = mysqli_query($connection, $verify_query);
-    if (mysqli_num_rows($verify_results) > 0) {
+    $verify_results = db_query($connection, $verify_query);
+    if ($verify_results === false) {
+      $_SESSION['add-officer'] = "Something went wrong. Please try again.";
+    } elseif (mysqli_num_rows($verify_results) > 0) {
       $_SESSION['add-officer'] = "Please name, email or phone already exist";
     } else {
       #working on image
@@ -50,8 +52,9 @@ if (isset($_POST['add-officer'])) {
         #checking image size
         if ($profile['size'] > 1000000) {
           $_SESSION['add-officer'] = "Please file size is big. 4mb Max";
-        } else {
-          move_uploaded_file($profile_tmp_name, $profile_destination_path);
+        } elseif (!move_uploaded_file($profile_tmp_name, $profile_destination_path)) {
+          error_log('Failed to move uploaded profile image to ' . $profile_destination_path);
+          $_SESSION['add-officer'] = "Failed to upload profile picture. Please try again.";
         }
       } else {
         $_SESSION['add-officer'] = "File is not supported";
@@ -70,7 +73,7 @@ if (isset($_POST['add-officer'])) {
     $date = date('M d, y l H:i:s');
     $insert_query = " INSERT INTO officers(title, name, marital_status, residence, group_name, email, contact, ministry, status, profile, date) 
                 VALUES('$title', '$name', '$marital_status', '$residence', '$group_name', '$email', '$contact', '$ministry', '$status', '$profile_name', '$date')";
-    $insert_results = mysqli_query($connection, $insert_query);
+    $insert_results = db_query($connection, $insert_query);
     #checking connection
     if (mysqli_errno($connection)) {
       header('location:' . ROOT_URL . 'officers.php');

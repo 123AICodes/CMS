@@ -145,7 +145,7 @@ unset($_SESSION['add-finance-data']);
           <?php
           $sno = 1;
           $query = " SELECT * FROM finance WHERE ministry='Youth' OR ministry='Pemem' OR ministry='Women' OR ministry='Children' OR ministry='Welfare' OR ministry='Evangelism' ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

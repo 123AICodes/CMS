@@ -28,16 +28,21 @@ if (isset($_POST['save-settings'])) {
   } else {
     #verifying user
     $check_query = " SELECT * FROM users WHERE id='$user_id'";
-    $check_results = mysqli_query($connection, $check_query);
-    if (mysqli_num_rows($check_results) > 0) {
+    $check_results = db_query($connection, $check_query);
+    if ($check_results === false) {
+      $_SESSION['admin'] = "Something went wrong. Please try again.";
+      header('location:' . ROOT_URL . 'profile.php');
+      die();
+    } elseif (mysqli_num_rows($check_results) > 0) {
       if (isset($_SESSION['admin'])) {
         $_SESSION['admin-data'] = $_POST;
         header('location:' . ROOT_URL . 'profile.php');
         die();
       } else {
         $update_query = " UPDATE users SET title='$title', name='$name', username='$username', email='$email', contact='$contact' WHERE id='$user_id' LIMIT 1";
-        $update_results = mysqli_query($connection, $update_query);
+        $update_results = db_query($connection, $update_query);
         if (mysqli_errno($connection)) {
+          $_SESSION['admin'] = "Failed to update your details. Please try again.";
           header('location:' . ROOT_URL . 'profile.php');
           die();
         } else {

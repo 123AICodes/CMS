@@ -10,7 +10,7 @@ require_once "../partials/profile-head.php";
 if (isset($_GET['child_profile_id_numder'])) {
   $member_id = filter_var($_GET['child_profile_id_numder'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM children WHERE id='$member_id' ";
-  $results = mysqli_query($connection, $query);
+  $results = db_query($connection, $query);
   $member = mysqli_fetch_assoc($results);
 } else {
   header('location:' . ROOT_URL . 'children.php');

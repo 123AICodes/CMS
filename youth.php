@@ -145,7 +145,7 @@ unset($_SESSION['add-youth-data']);
           <?php
           $sno = 1;
           $query = " SELECT * FROM youth ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

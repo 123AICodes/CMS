@@ -10,7 +10,7 @@ require_once "../partials/head.php";
 if (isset($_GET['edit_officers_id_number'])) {
   $officer_id = filter_var($_GET['edit_officers_id_number'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM officers WHERE id='$officer_id' ";
-  $query_result = mysqli_query($connection, $query);
+  $query_result = db_query($connection, $query);
   $officer = mysqli_fetch_assoc($query_result);
 } else {
   header('location:' . ROOT_URL . 'officers.php');
@@ -142,7 +142,7 @@ if (isset($_GET['edit_officers_id_number'])) {
           <?php
           $sno = 1;
           $query = " SELECT * FROM officers ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows

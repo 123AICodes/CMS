@@ -5,25 +5,25 @@ if (isset($_POST['find'])) {
   $type = filter_var($_POST['type'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM children ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Members') {
     $query = " SELECT * FROM children WHERE p_status='Members' ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Not Members') {
     $query = " SELECT * FROM children WHERE p_status='Not Members'ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } elseif (isset($_POST['find-group'])) {
   $type = filter_var($_POST['group'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM children ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Boys') {
     $query = " SELECT * FROM children WHERE title='Bro'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Gilrs') {
     $query = " SELECT * FROM children WHERE title='Sis'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'reports/children.php');
@@ -59,23 +59,23 @@ require_once "../sub-templates/__loader.php";
   <?php
   if ($type == 'All') {
     $type = "Children";
-    $query1 = mysqli_query($connection, " SELECT * FROM children");
+    $query1 = db_query($connection, " SELECT * FROM children");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Members') {
     $type = "Parents Who Are Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM children WHERE p_status='Members'");
+    $query1 = db_query($connection, " SELECT * FROM children WHERE p_status='Members'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Not Members') {
     $type = "Parents Who Are Not Members";
-    $query1 = mysqli_query($connection, " SELECT * FROM children WHERE p_status='Not Members'");
+    $query1 = db_query($connection, " SELECT * FROM children WHERE p_status='Not Members'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Girls') {
     $type = "Girls";
-    $query1 = mysqli_query($connection, " SELECT * FROM children WHERE title='Sis'");
+    $query1 = db_query($connection, " SELECT * FROM children WHERE title='Sis'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Boys') {
     $type = "Boys";
-    $query1 = mysqli_query($connection, " SELECT * FROM children WHERE title='Bro'");
+    $query1 = db_query($connection, " SELECT * FROM children WHERE title='Bro'");
     $results1 = mysqli_num_rows($query1);
   }
   ?>

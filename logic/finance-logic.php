@@ -28,7 +28,7 @@ if (isset($_POST['add-finance'])) {
     $date = date('D M, Y L H:i:s');
     $insert = " INSERT INTO finance(type,period,amount,rec_from,rec_by,free_will,expenses,purpose,date)
                 VALUES('$type','$period','$amount','$rec_from','$rec_by','$free_will','$expenses','$purpose','$date')";
-    $insert_results = mysqli_query($connection, $insert);
+    $insert_results = db_query($connection, $insert);
   }
 
   if (isset($_SESSION['add-finance'])) {

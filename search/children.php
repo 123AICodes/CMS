@@ -14,7 +14,7 @@ if (isset($_GET['search-btn'])) {
     die();
   } else {
     $query = " SELECT * FROM children WHERE CONCAT(title, name, mother, father, residence,status,p_status, cur_status, school) LIKE '%$search%' ORDER BY id DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'children.php');

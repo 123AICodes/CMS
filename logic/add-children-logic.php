@@ -28,8 +28,10 @@ if (isset($_POST['add-child'])) {
   } else {
     #verifying if officer already exist
     $verify_query = " SELECT * FROM children WHERE name='$name' OR contact='$contact' ";
-    $verify_results = mysqli_query($connection, $verify_query);
-    if (mysqli_num_rows($verify_results) > 0) {
+    $verify_results = db_query($connection, $verify_query);
+    if ($verify_results === false) {
+      $_SESSION['add-child'] = "Something went wrong. Please try again.";
+    } elseif (mysqli_num_rows($verify_results) > 0) {
       $_SESSION['add-child'] = "Please name, or phone already exist";
     } else {
       #working on image
@@ -46,8 +48,9 @@ if (isset($_POST['add-child'])) {
         #checking image size
         if ($profile['size'] > 1000000) {
           $_SESSION['add-child'] = "Please file size is big. 1mb Max";
-        } else {
-          move_uploaded_file($profile_tmp_name, $profile_destination_path);
+        } elseif (!move_uploaded_file($profile_tmp_name, $profile_destination_path)) {
+          error_log('Failed to move uploaded profile image to ' . $profile_destination_path);
+          $_SESSION['add-child'] = "Failed to upload profile picture. Please try again.";
         }
       } else {
         $_SESSION['add-child'] = "File is not supported";
@@ -66,7 +69,7 @@ if (isset($_POST['add-child'])) {
     $date = date('M d, y l H:i:s');
     $insert_query = " INSERT INTO children(title, name, residence, mother, father, p_status, contact, ministry, cur_status, school, status, profile, date) 
                 VALUES('$title', '$name', '$residence', '$mother', '$father', '$p_status', '$contact', '$ministry', '$cur_status', '$school', '$status', '$profile_name', '$date')";
-    $insert_results = mysqli_query($connection, $insert_query);
+    $insert_results = db_query($connection, $insert_query);
     #checking connection
     if (mysqli_errno($connection)) {
       header('location:' . ROOT_URL . 'children.php');

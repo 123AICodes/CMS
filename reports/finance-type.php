@@ -5,40 +5,40 @@ if (isset($_POST['find'])) {
   $type = filter_var($_POST['type'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM finance ORDER BY type DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Offering') {
     $query = " SELECT * FROM finance WHERE type='Offering' ORDER BY date DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Tithes') {
     $query = " SELECT * FROM finance WHERE type='Tithes'ORDER BY date DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Missions') {
     $query = " SELECT * FROM finance WHERE type='Missions'ORDER BY date DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } elseif (isset($_POST['find-group'])) {
   $type = filter_var($_POST['group'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM finance ORDER BY ministry DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Youth') {
     $query = " SELECT * FROM finance WHERE ministry='Youth'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Pemem') {
     $query = " SELECT * FROM finance WHERE ministry='Pemem'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Women') {
     $query = " SELECT * FROM finance WHERE ministry='Women'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Welfare') {
     $query = " SELECT * FROM finance WHERE ministry='Welfare'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Children') {
     $query = " SELECT * FROM finance WHERE ministry='Children'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Evangelism') {
     $query = " SELECT * FROM finance WHERE ministry='Evangelism'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'reports/finance.php');
@@ -74,7 +74,7 @@ require_once "../sub-templates/__loader.php";
   if ($type == 'All') {
     $type = "Finance";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance");
+    $query1 = db_query($connection, " SELECT * FROM finance");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
@@ -82,63 +82,63 @@ require_once "../sub-templates/__loader.php";
     $type = "Offerings";
     #total tithes recorded
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE type='Offering'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE type='Offering'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Tithes') {
     $type = "Tithes";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE type='Tithes'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE type='Tithes'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Missions') {
     $type = "Missions Offering";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE type='Missions'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE type='Missions'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Youth') {
     $type = "Youth Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Youth'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Youth'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Pemem') {
     $type = "Pemem Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Pemem'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Pemem'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Women') {
     $type = "Women Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Women'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Women'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Welfare') {
     $type = "Welfare Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Welfare'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Welfare'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Children') {
     $type = "Children Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Children'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Children'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }
   } elseif ($type == 'Evangelism') {
     $type = "Evangelism Financial";
     $total1 = 0;
-    $query1 = mysqli_query($connection, " SELECT * FROM finance WHERE ministry='Evangelism'");
+    $query1 = db_query($connection, " SELECT * FROM finance WHERE ministry='Evangelism'");
     while ($result1 = mysqli_fetch_array($query1)) {
       $total1 += $result1['amount'];
     }

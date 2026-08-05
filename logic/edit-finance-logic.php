@@ -26,7 +26,7 @@ if (isset($_POST['edit-finance'])) {
   } else {
 
     $insert = " UPDATE finance SET type='$type',period='$period',amount='$amount',rec_from='$rec_from',rec_by='$rec_by',free_will='$free_will',expenses='$expenses',purpose='$purpose' WHERE id='$id' LIMIT 1";
-    $insert_results = mysqli_query($connection, $insert);
+    $insert_results = db_query($connection, $insert);
   }
 
   if (isset($_SESSION['edit-finance'])) {

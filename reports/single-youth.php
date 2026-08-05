@@ -5,34 +5,34 @@ if (isset($_POST['find'])) {
   $type = filter_var($_POST['type'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM youth ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Teenager') {
     $query = " SELECT * FROM youth WHERE youth_type='Teenager' ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type == 'Young Adult') {
     $query = " SELECT * FROM youth WHERE youth_type='Young Adult'ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } elseif (isset($_POST['find-group'])) {
   $type = filter_var($_POST['group'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
   if ($type == 'All') {
     $query = " SELECT * FROM youth ORDER BY title DESC";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Luke') {
     $query = " SELECT * FROM youth WHERE group_name='Luke'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'John') {
     $query = " SELECT * FROM youth WHERE group_name='John'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Mark') {
     $query = " SELECT * FROM youth WHERE group_name='Mark'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'James') {
     $query = " SELECT * FROM youth WHERE group_name='James'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   } elseif ($type === 'Matthew') {
     $query = " SELECT * FROM youth WHERE group_name='Matthew'";
-    $results = mysqli_query($connection, $query);
+    $results = db_query($connection, $query);
   }
 } else {
   header('location:' . ROOT_URL . 'reports/youth.php');
@@ -67,43 +67,43 @@ require_once "../sub-templates/__loader.php";
   <?php
   if ($type == 'All') {
     $type = "Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth");
+    $query1 = db_query($connection, " SELECT * FROM youth");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Bro') {
     $type = "Brothers";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE title='Bro'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE title='Bro'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Sis') {
     $type = "Sisters";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE title='Sis'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE title='Sis'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Teenager') {
     $type = "Teenagers";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE youth_type='Teenager'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE youth_type='Teenager'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Young Adult') {
     $type = "Young Adults";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE youth_type='Young Adult'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE youth_type='Young Adult'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Luke') {
     $type = "Luke's Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE group_name='Luke'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE group_name='Luke'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Mark') {
     $type = "Mark's Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE group_name='Mark'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE group_name='Mark'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'John') {
     $type = "John's Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE group_name='John'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE group_name='John'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'James') {
     $type = "James Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE group_name='James'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE group_name='James'");
     $results1 = mysqli_num_rows($query1);
   } elseif ($type == 'Matthew') {
     $type = "Matthew's Youth";
-    $query1 = mysqli_query($connection, " SELECT * FROM youth WHERE group_name='Matthew'");
+    $query1 = db_query($connection, " SELECT * FROM youth WHERE group_name='Matthew'");
     $results1 = mysqli_num_rows($query1);
   }
   ?>

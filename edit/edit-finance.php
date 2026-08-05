@@ -10,7 +10,7 @@ require_once "../partials/head.php";
 if (isset($_GET['edit_finance_id_number'])) {
   $finance_id = filter_var($_GET['edit_finance_id_number'], FILTER_SANITIZE_NUMBER_INT);
   $query = " SELECT * FROM finance WHERE id='$finance_id' ";
-  $query_result = mysqli_query($connection, $query);
+  $query_result = db_query($connection, $query);
   $finance = mysqli_fetch_assoc($query_result);
 } else {
   header('location:' . ROOT_URL . 'finance.php');
@@ -138,7 +138,7 @@ if (isset($_GET['edit_finance_id_number'])) {
           <?php
           $sno = 1;
           $query = " SELECT * FROM finance WHERE type='Tithes' OR type='Offering' OR type='Missions' ORDER BY id DESC";
-          $results = mysqli_query($connection, $query);
+          $results = db_query($connection, $query);
           ?>
           <?php
           #number of rows
